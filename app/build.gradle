@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.hatter.iconpack'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.hatter.iconpack'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            storeFile file('../keystore.jks')
+            storePassword 'hatterpack'
+            keyAlias 'hatter'
+            keyPassword 'hatterpack'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    aaptOptions { cruncherEnabled = false }
+}
